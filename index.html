@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>痴呆危险因素告诫图</title>
+<style>
+:root{--red:#c62828;--green:#2e7d32;--radius:10px;--pad:14px}
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto}
+body{background:#f5f7fa}
+.page{width:100%;max-width:800px;margin:0 auto 40px;background:#fff;border-radius:var(--radius);box-shadow:0 4px 20px rgba(0,0,0,.08);overflow:hidden}
+header{background:linear-gradient(135deg,#283593,#4fc3f7);color:#fff;padding:18px;text-align:center;font-size:18px;font-weight:600}
+main{padding:var(--pad)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--pad)}
+.section-title{font-size:15px;font-weight:600;margin-bottom:8px;padding-bottom:4px;border-bottom:2px solid}
+.red{color:var(--red);border-color:var(--red)}
+.green{color:var(--green);border-color:var(--green)}
+.card{position:relative;padding:var(--pad);border-radius:var(--radius);cursor:pointer;transition:transform .2s;background-size:cover;background-position:center}
+.card:hover{transform:translateY(-2px)}
+.card-inner{position:relative;z-index:1;display:flex;align-items:center;gap:12px}
+.emoji{font-size:42px}
+.card-txt b{display:block;font-size:14px;margin-bottom:3px}
+.card-txt span{font-size:12px;opacity:.85}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:20px;z-index:999;visibility:hidden;opacity:0;transition:.25s}
+.modal.show{visibility:visible;opacity:1}
+.modal-body{background:#fff;border-radius:var(--radius);max-width:420px;width:100%;padding:24px;position:relative}
+.modal-close{position:absolute;top:10px;right:14px;font-size:22px;cursor:pointer;color:#666}
+.modal h3{margin-bottom:10px;font-size:17px}
+.modal p{font-size:13px;line-height:1.6}
+.tip{margin-top:var(--pad);background:#fff8e1;border-left:4px solid #ff8f00;padding:12px 16px;border-radius:var(--radius);font-size:12px;line-height:1.5}
+.tip b{color:#e65100}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="page">
+  <header>痴呆危险因素告诫图</header>
+  <main>
+    <div class="grid">
+      <!-- 不可干预 -->
+      <div>
+        <div class="section-title red">不可干预因素</div>
+
+        <div class="card" data-title="年龄增长" data-detail="85岁以上患病率≈30%；建议40岁起认知筛查。" style="background-image:url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text x=%2250%22 y=%2255%22 font-size=%2240%22 fill=%22%23c62828%22 opacity=%220.08%22 text-anchor=%22middle%22>Age</text></svg>')">
+          <div class="card-inner"><span class="emoji">👴</span><div class="card-txt"><b>年龄增长</b><span>最主要风险因素</span></div></div>
+        </div>
+
+        <div class="card" data-title="女性性别" data-detail="终生风险约为男性2倍；绝经前后加强监测。" style="background-image:url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text x=%2250%22 y=%2255%22 font-size=%2240%22 fill=%22%23c62828%22 opacity=%220.08%22 text-anchor=%22middle%22>Gender</text></svg>')">
+          <div class="card-inner"><span class="emoji">♀️</span><div class="card-txt"><b>女性性别</b><span>患病率高于男性</span></div></div>
+        </div>
+
+        <div class="card" data-title="家族史" data-detail="一级亲属风险↑3.5倍；建议50岁起认知评估。" style="background-image:url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text x=%2250%22 y=%2255%22 font-size=%2240%22 fill=%22%23c62828%22 opacity=%220.08%22 text-anchor=%22middle%22>History</text></svg>')">
+          <div class="card-inner"><span class="emoji">🌳</span><div class="card-txt"><b>家族史</b><span>一级亲属风险↑3.5倍</span></div></div>
+        </div>
+
+        <div class="card" data-title="APOE ε4基因" data-detail="携带者风险↑3–12倍；可基因检测+生活方式干预。" style="background-image:url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text x=%2250%22 y=%2255%22 font-size=%2240%22 fill=%22%23c62828%22 opacity=%220.08%22 text-anchor=%22middle%22>Gene</text></svg>')">
+          <div class="card-inner"><span class="emoji">🧬</span><div class="card-txt"><b>APOE ε4</b><span>风险↑3–12倍</span></div></div>
+        </div>
+      </div>
+
+      <!-- 可干预 -->
+      <div>
+        <div class="section-title green">可干预因素</div>
+
+        <div class="card" data-title="高血压" data-detail="目标＜130/80 mmHg；限盐+运动+药物。" style="background-image:url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text x=%2250%22 y=%2255%22 font-size=%2240%22 fill=%22%232e7d32%22 opacity=%220.08%22 text-anchor=%22middle%22>BP</text></svg>')">
+          <div class="card-inner"><span class="emoji">🩺</span><div class="card-txt"><b>高血压</b><span>中年强化降压</span></div></div>
+        </div>
+
+        <div class="card" data-title="糖尿病" data-detail="HbA1c＜7%；二甲双胍+体重控制。" style="background-image:url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text x=%2250%22 y=%2255%22 font-size=%2240%22 fill=%22%232e7d32%22 opacity=%220.08%22 text-anchor=%22middle%22>Diabetes</text></svg>')">
+          <div class="card-inner"><span class="emoji">💉</span><div class="card-txt"><b>糖尿病</b><span>胰岛素抵抗→Aβ沉积</span></div></div>
+        </div>
+
+        <div class="card" data-title="吸烟" data-detail="风险↑30-50%；任何年龄戒烟均可获益。" style="background-image:url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text x=%2250%22 y=%2255%22 font-size=%2240%22 fill=%22%232e7d32%22 opacity=%220.08%22 text-anchor=%22middle%22>Smoking</text></svg>')">
+          <div class="card-inner"><span class="emoji">🚬</span><div class="card-txt"><b>吸烟</b><span>脑血管损伤/炎症</span></div></div>
+        </div>
+
+        <div class="card" data-title="过量饮酒" data-detail="≤7单位/周，至少2天无酒。" style="background-image:url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text x=%2250%22 y=%2255%22 font-size=%2240%22 fill=%22%232e7d32%22 opacity=%220.08%22 text-anchor=%22middle%22>Alcohol</text></svg>')">
+          <div class="card-inner"><span class="emoji">🍷</span><div class="card-txt"><b>过量饮酒</b><span>神经毒性+营养缺乏</span></div></div>
+        </div>
+
+        <div class="card" data-title="久坐不动" data-detail="每30分钟起身活动；每周≥150min运动。" style="background-image:url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text x=%2250%22 y=%2255%22 font-size=%2240%22 fill=%22%232e7d32%22 opacity=%220.08%22 text-anchor=%22middle%22>Sitting</text></svg>')">
+          <div class="card-inner"><span class="emoji">🪑</span><div class="card-txt"><b>久坐不动</b><span>脑血流↓炎症↑</span></div></div>
+        </div>
+
+        <div class="card" data-title="不健康饮食" data-detail="地中海/MIND饮食：多蔬果+橄榄油+鱼类。" style="background-image:url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text x=%2250%22 y=%2255%22 font-size=%2240%22 fill=%22%232e7d32%22 opacity=%220.08%22 text-anchor=%22middle%22>Diet</text></svg>')">
+          <div class="card-inner"><span class="emoji">🍔</span><div class="card-txt"><b>不健康饮食</b><span>促代谢综合征</span></div></div>
+        </div>
+
+        <div class="card" data-title="抑郁与孤独" data-detail="社交+心理干预；可降低20-30%风险。" style="background-image:url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text x=%2250%22 y=%2255%22 font-size=%2240%22 fill=%22%232e7d32%22 opacity=%220.08%22 text-anchor=%22middle%22>Depression</text></svg>')">
+          <div class="card-inner"><span class="emoji">😞</span><div class="card-txt"><b>抑郁孤独</b><span>共同退行性通路</span></div></div>
+        </div>
+
+        <div class="card" data-title="未干预听力损失" data-detail="助听器+训练；认知衰退↓4年。" style="background-image:url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text x=%2250%22 y=%2255%22 font-size=%2240%22 fill=%22%232e7d32%22 opacity=%220.08%22 text-anchor=%22middle%22>Hearing</text></svg>')">
+          <div class="card-inner"><span class="emoji">👂</span><div class="card-txt"><b>未干预听损</b><span>认知负荷↑脑萎缩</span></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tip">
+      <b>重要提示：</b>通过早期并积极干预上述可改变因素，约40-60%痴呆病例可被预防或延缓。建议从成年早期开始综合防控：控制血压血糖、戒烟限酒、均衡饮食、每周≥150min中等强度运动、保持社交与认知活动、定期听力视力检查。任何年龄改变都不晚！
+    </div>
+  </main>
+</div>
+
+<!-- 弹窗 -->
+<div class="modal" id="modal">
+  <div class="modal-body">
+    <span class="modal-close" id="close">&times;</span>
+    <h3 id="modal-title"></h3>
+    <p id="modal-detail"></p>
+  </div>
+</div>
+
+<script>
+const cards = document.querySelectorAll('.card');
+const modal = document.getElementById('modal');
+const modalTitle = document.getElementById('modal-title');
+const modalDetail = document.getElementById('modal-detail');
+const closeBtn = document.getElementById('close');
+
+cards.forEach(card=>{
+  card.addEventListener('click',()=>{
+    modalTitle.textContent = card.dataset.title;
+    modalDetail.textContent = card.dataset.detail;
+    modal.classList.add('show');
+  });
+});
+closeBtn.addEventListener('click',()=>modal.classList.remove('show'));
+modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('show');});
+</script>
+
+</body>
+</html>
